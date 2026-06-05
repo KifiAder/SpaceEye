@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Моя коллекция — SpaceEye</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/collection.css" />
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/db.js"></script>
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/collection.js"></script>
+</head>
+<body data-page="collection">
+  <div class="loader" id="loader"><span></span><p>Открываем личный атлас…</p></div>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <header class="site-header glass">
+    <a class="logo" href="../index.html">✦ SpaceEye</a>
+    <nav class="nav"><a href="explore.html">Атлас</a><a class="active" href="collection.html">Коллекция</a></nav>
+    <button class="night-toggle" type="button" data-night-toggle>Ночной режим</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-title reveal">
+      <p class="eyebrow">личное небо</p>
+      <h1>Моя коллекция созвездий</h1>
+    </section>
+
+    <section class="profile-panel glass reveal">
+      <div class="avatar" id="avatarPreview">SE</div>
+      <label>Имя исследователя <input id="profileName" placeholder="Введите имя" /></label>
+      <label>Культура по умолчанию <select id="defaultCulture"><option>греческая</option><option>китайская</option><option>индейская</option><option>навахо</option></select></label>
+      <label class="check"><input id="nightPreference" type="checkbox" /> Ночной режим</label>
+      <button class="btn primary" id="saveProfileBtn">Сохранить профиль</button>
+    </section>
+
+    <section class="collection-actions reveal">
+      <button class="btn ghost" id="exportBtn">Экспорт коллекции JSON</button>
+      <label class="btn ghost import-label">Импорт JSON<input id="importInput" type="file" accept="application/json" hidden /></label>
+      <button class="btn primary" id="shareBtn">Поделиться картой неба</button>
+    </section>
+
+    <section class="cards-grid collection-grid" id="collectionGrid"></section>
+    <section class="history glass reveal"><h2>История просмотров</h2><ul id="historyList"></ul></section>
+  </main>
+
+  <footer class="site-footer">Коллекция сохраняется локально в IndexedDB.</footer>
+</body>
+</html>

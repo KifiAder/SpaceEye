@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpaceEye — интерактивный атлас созвездий</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/db.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/mythGenerator.js"></script>
+  <script defer src="js/index.js"></script>
+</head>
+<body data-page="home">
+  <div class="loader" id="loader"><span></span><p>Калибруем звёздную сферу…</p></div>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <header class="site-header glass">
+    <a class="logo" href="index.html">✦ SpaceEye</a>
+    <nav class="nav">
+      <a href="pages/explore.html">Атлас</a>
+      <a href="pages/collection.html">Коллекция</a>
+    </nav>
+    <button class="night-toggle" type="button" data-night-toggle>Ночной режим</button>
+  </header>
+
+  <main class="hero">
+    <section class="hero-copy reveal">
+      <p class="eyebrow">мини-планетарий в браузере</p>
+      <h1>SpaceEye</h1>
+      <p class="lead">Интерактивный атлас созвездий с коллекцией, мифами, машиной времени и звуковой сонаризацией звёздных данных.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="pages/explore.html">Исследовать созвездия</a>
+        <a class="btn ghost" href="pages/collection.html">Моя коллекция</a>
+      </div>
+      <article class="constellation-day glass" id="constellationOfDay">
+        <span>Созвездие дня</span>
+        <strong>Определяем положение Солнца…</strong>
+      </article>
+    </section>
+    <section class="planetarium glass reveal" aria-label="3D-сфера звёздного неба">
+      <canvas id="skySphere"></canvas>
+      <div class="planetarium-caption">Двигайте мышь — фон и сфера реагируют на параллакс.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">SpaceEye · 2026 · локальные данные + IndexedDB</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Атлас созвездий — SpaceEye</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/explore.css" />
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/db.js"></script>
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/timeMachine.js"></script>
+  <script defer src="../js/mythGenerator.js"></script>
+  <script defer src="../js/canvasConstellation.js"></script>
+  <script defer src="../js/explore.js"></script>
+</head>
+<body data-page="explore">
+  <div class="loader" id="loader"><span></span><p>Загружаем каталог…</p></div>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <header class="site-header glass">
+    <a class="logo" href="../index.html">✦ SpaceEye</a>
+    <nav class="nav"><a class="active" href="explore.html">Атлас</a><a href="collection.html">Коллекция</a></nav>
+    <button class="night-toggle" type="button" data-night-toggle>Ночной режим</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-title reveal">
+      <p class="eyebrow">атлас созвездий</p>
+      <h1>Найдите созвездие по имени, сезону или культуре</h1>
+    </section>
+
+    <section class="controls glass reveal" aria-label="Фильтры поиска">
+      <label>Поиск <input id="searchInput" type="search" placeholder="Орион, Лира, лето…" /></label>
+      <label>Сезон
+        <select id="seasonFilter"><option value="">Все</option><option>зима</option><option>весна</option><option>лето</option><option>осень</option></select>
+      </label>
+      <label>Культура
+        <select id="cultureFilter"><option value="">Все</option><option>греческая</option><option>китайская</option><option>навахо</option><option>индейская</option></select>
+      </label>
+      <button class="btn primary" id="searchBtn">Найти</button>
+    </section>
+
+    <section class="sky-lab glass reveal">
+      <div class="sky-toolbar">
+        <div><strong id="previewTitle">Предпросмотр</strong><p id="previewHint">Кликните карточку, чтобы проявить созвездие на canvas.</p></div>
+        <label class="time-control">Год: <output id="yearOutput">0</output><input id="timeSlider" type="range" min="-10000" max="10000" step="100" value="0" /></label>
+      </div>
+      <canvas id="constellationCanvas" width="900" height="480"></canvas>
+      <div class="tooltip" id="starTooltip" role="status"></div>
+    </section>
+
+    <section class="culture-overlay glass reveal">
+      <h2>Совмещение культурных карт</h2>
+      <div class="overlay-controls">
+        <select id="cultureA"><option>греческая</option><option>китайская</option><option>индейская</option><option>навахо</option></select>
+        <select id="cultureB"><option>китайская</option><option>греческая</option><option>индейская</option><option>навахо</option></select>
+        <button class="btn ghost" id="overlayBtn">Показать наложение</button>
+      </div>
+      <p id="overlayText">Выберите две культуры — SpaceEye сравнит интерпретацию участка неба по цветовым слоям.</p>
+    </section>
+
+    <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
+    <section class="empty-sky glass" id="emptyState" hidden>Пустой участок неба. Попробуйте другой запрос.</section>
+  </main>
+
+  <footer class="site-footer">Для загрузки JSON открывайте через локальный сервер.</footer>
+</body>
+</html>

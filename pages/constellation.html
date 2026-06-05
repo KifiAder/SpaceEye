@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Созвездие — SpaceEye</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/constellation.css" />
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/db.js"></script>
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/audio.js"></script>
+  <script defer src="../js/xr.js"></script>
+  <script defer src="../js/timeMachine.js"></script>
+  <script defer src="../js/mythGenerator.js"></script>
+  <script defer src="../js/canvasConstellation.js"></script>
+  <script defer src="../js/constellation.js"></script>
+</head>
+<body data-page="constellation">
+  <div class="loader" id="loader"><span></span><p>Наводим телескоп…</p></div>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <header class="site-header glass">
+    <a class="logo" href="../index.html">✦ SpaceEye</a>
+    <nav class="nav"><a href="explore.html">Атлас</a><a href="collection.html">Коллекция</a></nav>
+    <button class="night-toggle" type="button" data-night-toggle>Ночной режим</button>
+  </header>
+
+  <main class="detail-shell">
+    <section class="detail-hero glass reveal">
+      <div>
+        <p class="eyebrow" id="latinName">constellation</p>
+        <h1 id="title">Созвездие</h1>
+        <p id="mythology">Загрузка описания…</p>
+        <div class="detail-actions">
+          <button class="btn primary" id="addBtn">Добавить в коллекцию</button>
+          <button class="btn ghost" id="audioBtn">Звуки созвездия</button>
+          <button class="btn ghost" id="vrBtn">VR-режим</button>
+          <button class="btn ghost" id="arBtn">AR-режим</button>
+        </div>
+      </div>
+      <div class="rotating-map">
+        <canvas id="detailCanvas" width="720" height="520"></canvas>
+        <div class="tooltip" id="starTooltip"></div>
+      </div>
+    </section>
+
+    <section class="glass time-panel reveal">
+      <h2>Машина времени</h2>
+      <label>Эпоха: <output id="yearOutput">0</output><input id="timeSlider" type="range" min="-10000" max="10000" step="100" value="0" /></label>
+    </section>
+
+    <section class="detail-grid reveal">
+      <article class="glass"><h2>Научные данные</h2><dl id="scienceData"></dl></article>
+      <article class="glass"><h2>Главные звёзды</h2><div id="starsList"></div></article>
+      <article class="glass"><h2>Генератор мифов</h2><p id="generatedMyth"></p><button class="btn ghost" id="mythBtn">Новая легенда</button></article>
+      <article class="glass"><h2>Новый астеризм</h2><p>Кликайте по звёздам на карте, соединяйте их по-своему и сохраните название.</p><input id="asterismName" placeholder="Название астеризма" /><button class="btn primary" id="saveAsterismBtn">Сохранить рисунок</button><p id="asterismStatus"></p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">WebXR требует HTTPS или localhost и совместимое устройство.</footer>
+</body>
+</html>
